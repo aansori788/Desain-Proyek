@@ -1,0 +1,48 @@
+# ===== Secrets (JANGAN pernah commit) =====
+**/secrets.h
+*.local.ps1
+.env
+.env.local
+# akun + bcrypt hash asli (backend persist store)
+**/users.json
+
+# ===== Firmware / PlatformIO =====
+**/.pio/
+*.bin
+*.elf
+*.hex
+
+# ===== Node / Frontend =====
+node_modules/
+dist/
+build/
+.vite/
+*.local
+
+# ===== Go =====
+despro-backend
+*.exe
+*.out
+
+# ===== Python =====
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# ===== Editor / OS =====
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+
+# ===== Backup / artefak sementara =====
+*.bak
+*_backup.*
+main_dummy_backup.cpp.bak
+
+# ===== File kerjaan kantor (bukan bagian project) =====
+Tools/*.xlsx
+Tools/mosquitto-*-install-*.exe
+Tools/_figma/

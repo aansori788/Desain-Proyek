@@ -1,0 +1,22 @@
+# Taruh di: /etc/systemd/system/despro-backend.service
+# Lalu: sudo systemctl daemon-reload && sudo systemctl enable --now despro-backend
+[Unit]
+Description=Despro Motor Monitoring Backend (Go)
+After=network.target mosquitto.service
+Wants=mosquitto.service
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/despro
+ExecStart=/home/ubuntu/despro/despro-backend
+Restart=on-failure
+RestartSec=3
+Environment="PORT=8080"
+Environment="MQTT_BROKER=tcp://localhost:1883"
+Environment="MQTT_USER=espdevice"
+Environment="MQTT_PASS=CHANGE_ME_ON_SERVER"
+Environment="STATIC_DIR=/home/ubuntu/despro/dist"
+
+[Install]
+WantedBy=multi-user.target

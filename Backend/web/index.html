@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Monitoring Motor - Despro 2 (React)</title>
+<style>
+  :root{--bg:#0f1420;--card:#1a2130;--line:#2a3344;--text:#e6ebf2;--muted:#8a97ab}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--text);padding:24px;max-width:1000px;margin:0 auto}
+  header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:12px}
+  h1{font-size:20px;font-weight:600}
+  .sub{color:var(--muted);font-size:13px;margin-top:2px}
+  .conn{font-size:13px;display:flex;align-items:center;gap:6px}
+  .dot{width:10px;height:10px;border-radius:50%;background:#c0392b}
+  .dot.on{background:#27ae60}
+  .status-badge{display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;padding:18px;border-radius:14px;margin-bottom:20px;letter-spacing:1px;background:#2a3344}
+  .status-NORMAL{background:#16351f;color:#4ade80}
+  .status-WARNING{background:#3a3112;color:#fbbf24}
+  .status-DANGER{background:#3a1616;color:#f87171}
+  .status-BROKEN{background:#20262f;color:#9aa6b6}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .card .label{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+  .card .val{font-size:26px;font-weight:700;margin-top:6px}
+  .card .unit{font-size:14px;color:var(--muted);font-weight:400}
+  .actions{display:flex;gap:12px;flex-wrap:wrap}
+  button{flex:1;min-width:140px;padding:16px;border:none;border-radius:12px;font-size:16px;font-weight:600;cursor:pointer;color:#fff}
+  .btn-cut{background:#c0392b}.btn-cut:hover{background:#a93226}
+  .btn-reset{background:#27ae60}.btn-reset:hover{background:#219150}
+  .log{margin-top:18px;background:#0b0f18;border:1px solid var(--line);border-radius:10px;padding:12px;font-family:monospace;font-size:12px;color:var(--muted);height:120px;overflow:auto}
+</style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <!-- React + Babel via CDN (tanpa build step) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.26.4/babel.min.js"></script>
+
+  <script type="text/babel">
+    const { useState, useEffect } = React;
+
+    // Komponen kartu metrik (reusable) - inilah inti "component" di React
+    function MetricCard({ label, value, unit }) {
+      return (
+        <div className="card">
+          <div className="label">{label}</div>
+          <div className="val">
+            {value}{unit ? <span className="unit"> {unit}</span> : null}
+          </div>
+        </div>
+      );
+    }
+
+    function App() {
+      // state: data telemetry terakhir, status koneksi, log
+      const [data, setData] = useState(null);
+      const [conn, setConn] = useState(false);
+      const [logs, setLogs] = useState([]);
+
+      // useEffect: jalan sekali saat mount -> buka koneksi SSE
+      useEffect(() => {
+        const es = new EventSource('/events');
+        es.onopen = () => setConn(true);
+        es.onerror = () => setConn(false);
+        es.onmessage = (ev) => {
+          try { setData(JSON.parse(ev.data)); } catch (e) {}
+        };
+        return () => es.close();   // cleanup saat komponen unmount
+      }, []);
+
+      const addLog = (t) =>
+        setLogs((prev) => ['[' + new Date().toLocaleTimeString() + '] ' + t, ...prev].slice(0, 50));
+
+      const sendCmd = (cmd) => {
+        fetch('/api/command', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ cmd }),
+        })
+          .then((r) => r.json().then((j) => ({ j, s: r.status })))
+          .then(({ j, s }) =>
+            addLog('Kirim ' + cmd + ' -> ' + (j.status || 'HTTP ' + s) + (j.cmd_id ? ' (cmd_id=' + j.cmd_id + ')' : ''))
+          )
+          .catch((e) => addLog('Gagal kirim ' + cmd + ': ' + e.message));
+      };
+
+      const st = data ? data.status : '—';
+      const L = data ? data.listrik : {};
+      const G = data ? data.getaran : {};
+      const fx = (n) => (typeof n === 'number' ? n.toFixed(2) : '–');
+
+      return (
+        <React.Fragment>
+          <header>
+            <div>
+              <h1>Monitoring &amp; Proteksi Motor Listrik</h1>
+              <div className="sub">Design Project 2 · device: motor-01 · React</div>
+            </div>
+            <div className="conn">
+              <span className={'dot' + (conn ? ' on' : '')}></span>
+              <span>{conn ? 'terhubung' : 'terputus'}</span>
+            </div>
+          </header>
+
+          <div className={'status-badge status-' + st}>{st}</div>
+
+          <div className="grid">
+            <MetricCard label="Tegangan" value={fx(L.v)} unit="V" />
+            <MetricCard label="Arus" value={fx(L.i)} unit="A" />
+            <MetricCard label="Daya Aktif" value={fx(L.p)} unit="W" />
+            <MetricCard label="Frekuensi" value={fx(L.f)} unit="Hz" />
+            <MetricCard label="Power Factor" value={fx(L.pf)} unit="" />
+            <MetricCard label="Energi" value={fx(L.e)} unit="kWh" />
+            <MetricCard label="RMS Getaran" value={fx(G.rms)} unit="g" />
+          </div>
+
+          <div className="actions">
+            <button className="btn-cut" onClick={() => sendCmd('CUT')}>BREAK (Putus)</button>
+            <button className="btn-reset" onClick={() => sendCmd('RESET')}>RESET</button>
+          </div>
+
+          <div className="log">
+            {logs.map((l, i) => <div key={i}>{l}</div>)}
+          </div>
+        </React.Fragment>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+</body>
+</html>
