@@ -4,7 +4,7 @@ Real-time monitoring and **autonomous protection** for a 1-phase electric motor,
 
 > Academic capstone (Design Project 2, Electrical Engineering — Universitas Muhammadiyah Jakarta), engineered as a production-shaped full-stack IoT system: firmware, backend, web dashboard, and electrical design.
 
-![CI](https://github.com/<OWNER>/<REPO>/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/aansori788/Desain-Proyek/actions/workflows/ci.yml/badge.svg)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
 ---
@@ -155,7 +155,7 @@ Firmware is implemented (full state machine, nested telemetry, LCD readout, auto
 
 ## Author
 
-**<Your name>** — <your role: e.g. firmware, backend, frontend, electrical>.
+**Shofy Ansori** — <your role: firmware, backend, frontend, electrical>.
 Design Project 2, Electrical Engineering, Universitas Muhammadiyah Jakarta.
 
 ## License
