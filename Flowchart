@@ -144,7 +144,7 @@
     </mxGraphModel>
   </diagram>
   <diagram id="1CHbxavQ8akhqR4Lx2FU" name="Flowchart">
-    <mxGraphModel dx="1826" dy="996" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="413" pageHeight="583" math="0" shadow="0">
+    <mxGraphModel dx="987" dy="1093" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="413" pageHeight="583" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -152,37 +152,37 @@
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="nUtE6wNo2IqU47EqTGua-1" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.terminator;whiteSpace=wrap;" value="Mulai" vertex="1">
-          <mxGeometry height="60" width="100" x="150" y="100" as="geometry" />
+          <mxGeometry height="60" width="100" x="150" y="39" as="geometry" />
         </mxCell>
         <mxCell id="nUtE6wNo2IqU47EqTGua-5" edge="1" parent="1" source="nUtE6wNo2IqU47EqTGua-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="nUtE6wNo2IqU47EqTGua-4" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="nUtE6wNo2IqU47EqTGua-2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;" value="input dataset konsumsi listrik .csv" vertex="1">
-          <mxGeometry height="40" width="240" x="80" y="190" as="geometry" />
+          <mxGeometry height="40" width="240" x="80" y="129" as="geometry" />
         </mxCell>
         <mxCell id="nUtE6wNo2IqU47EqTGua-7" edge="1" parent="1" source="nUtE6wNo2IqU47EqTGua-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="nUtE6wNo2IqU47EqTGua-6" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="nUtE6wNo2IqU47EqTGua-4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;" value="Urutkan data berdasarkan waktu" vertex="1">
-          <mxGeometry height="40" width="240" x="80" y="260" as="geometry" />
+          <mxGeometry height="40" width="240" x="80" y="199" as="geometry" />
         </mxCell>
         <mxCell id="nUtE6wNo2IqU47EqTGua-9" edge="1" parent="1" source="nUtE6wNo2IqU47EqTGua-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="nUtE6wNo2IqU47EqTGua-8" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="nUtE6wNo2IqU47EqTGua-6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;" value="Data cleaning&lt;div&gt;(Cek missing, duplikat)&lt;/div&gt;" vertex="1">
-          <mxGeometry height="40" width="240" x="80" y="330" as="geometry" />
+          <mxGeometry height="40" width="240" x="80" y="269" as="geometry" />
         </mxCell>
         <mxCell id="nUtE6wNo2IqU47EqTGua-11" edge="1" parent="1" source="nUtE6wNo2IqU47EqTGua-8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="nUtE6wNo2IqU47EqTGua-10" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="nUtE6wNo2IqU47EqTGua-8" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;" value="Deteksi Outlier (IQR)" vertex="1">
-          <mxGeometry height="40" width="240" x="80" y="400" as="geometry" />
+          <mxGeometry height="40" width="240" x="80" y="339" as="geometry" />
         </mxCell>
-        <mxCell id="nUtE6wNo2IqU47EqTGua-19" edge="1" parent="1" source="nUtE6wNo2IqU47EqTGua-10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="nUtE6wNo2IqU47EqTGua-12" value="">
+        <mxCell id="8K3Jj7qGZlek5r2i-8-r-2" edge="1" parent="1" source="nUtE6wNo2IqU47EqTGua-10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="8K3Jj7qGZlek5r2i-8-r-1" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="nUtE6wNo2IqU47EqTGua-10" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;" value="Feature Engineering&amp;nbsp;&lt;div&gt;&amp;nbsp;(Jam, Hari, Bulan, AKhir_pekan)&lt;/div&gt;" vertex="1">
-          <mxGeometry height="40" width="240" x="80" y="470" as="geometry" />
+          <mxGeometry height="40" width="240" x="80" y="409" as="geometry" />
         </mxCell>
         <mxCell id="nUtE6wNo2IqU47EqTGua-15" edge="1" parent="1" source="nUtE6wNo2IqU47EqTGua-12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="nUtE6wNo2IqU47EqTGua-14" value="">
           <mxGeometry relative="1" as="geometry" />
@@ -246,11 +246,17 @@
         <mxCell id="nUtE6wNo2IqU47EqTGua-34" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;" value="Output model terbaik + hasil prediksi dan evaluasi" vertex="1">
           <mxGeometry height="40" width="240" x="320" y="920" as="geometry" />
         </mxCell>
+        <mxCell id="8K3Jj7qGZlek5r2i-8-r-4" edge="1" parent="1" source="8K3Jj7qGZlek5r2i-8-r-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="nUtE6wNo2IqU47EqTGua-12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="8K3Jj7qGZlek5r2i-8-r-1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;" value="Penghalusan data (smoothing)" vertex="1">
+          <mxGeometry height="40" width="240" x="80" y="475" as="geometry" />
+        </mxCell>
       </root>
     </mxGraphModel>
   </diagram>
   <diagram id="_zV4JWHjNrrq1LxiDczm" name="AD">
-    <mxGraphModel dx="1837" dy="777" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="413" pageHeight="583" math="0" shadow="0">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="413" pageHeight="583" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
